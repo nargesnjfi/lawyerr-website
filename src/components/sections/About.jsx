@@ -73,7 +73,7 @@ const About = () => {
                   <div className="aspect-square flex items-center justify-center p-4">
                     {/* استفاده از عکس لوکال */}
                     <img
-                      src="/images/img1.png" // مسیر جدید
+                      src="/lawyerr-website/images/img1.png"
                       alt="مجسمه عدالت"
                       className="w-full h-full object-contain"
                       style={{
