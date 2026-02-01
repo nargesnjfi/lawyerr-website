@@ -1,0 +1,130 @@
+@import url("/fonts.css");
+@import "tailwindcss";
+/* در فایل src/index.css */
+/* src/index.css */
+
+@layer base {
+  :root {
+    /* 🎨 رنگ‌های طلایی */
+    --gold-50: #fffdf0;
+    --gold-100: #fff9d9;
+    --gold-200: #ffeea8;
+    --gold-300: #ffe272;
+    --gold-400: #ffd33d;
+    --gold-500: #ffc107;
+    --gold-600: #d4a017;
+    --gold-700: #a87c18;
+    --gold-800: #836419;
+    --gold-900: #6b4f1a;
+
+    /* 🎨 رنگ‌های سورمه‌ای */
+    --navy-50: #f0f5ff;
+    --navy-100: #e1ebfe;
+    --navy-200: #c3d7fd;
+    --navy-300: #a4c3fc;
+    --navy-400: #7da8fb;
+    --navy-500: #4d82f9;
+    --navy-600: #3b69e0;
+    --navy-700: #2a4ec7;
+    --navy-800: #1a36ae;
+    --navy-900: #0a1f95;
+
+    /* 🎨 رنگ‌های تکمیلی */
+    --accent-success: #10b981;
+    --accent-warning: #f59e0b;
+    --accent-danger: #ef4444;
+    --accent-info: #3b82f6;
+
+    /* 🎨 رنگ‌های متن */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-gold: #ffc107;
+    --text-navy: #4d82f9;
+    --text-light: #f8fafc;
+
+    /* 🎨 رنگ‌های پس‌زمینه */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-gold-light: #fff9d9;
+    --bg-navy-light: #f0f5ff;
+    --bg-dark: #1e293b;
+
+    /* 🎨 رنگ‌های border */
+    --border-primary: #e2e8f0;
+    --border-gold: #ffc107;
+    --border-navy: #4d82f9;
+  }
+
+  /* تنظیمات فونت */
+  @font-face {
+    font-family: "IRANSans";
+    src: url("https://cdn.fontcdn.ir/Font/Persian/IRANSans/IRANSansWeb(FaNum).woff")
+      format("woff");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "Vazir";
+    src: url("https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.woff")
+      format("woff");
+  }
+
+  body {
+    font-family: "IRANSans", "Vazir", sans-serif;
+    direction: rtl;
+    text-align: right;
+  }
+}
+
+/* کلاس‌های کمکی سفارشی */
+@layer components {
+  .gold-text-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--gold-400) 0%,
+      var(--gold-500) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .navy-text-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--navy-500) 0%,
+      var(--navy-600) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-[var(--gold-400)] to-[var(--gold-500)] 
+           text-[var(--navy-900)] font-bold py-3 px-8 rounded-lg 
+           hover:shadow-[0_10px_40px_rgba(255,193,7,0.2)] 
+           transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-r from-[var(--navy-500)] to-[var(--navy-600)] 
+           text-white font-bold py-3 px-8 rounded-lg 
+           hover:shadow-[0_10px_40px_rgba(77,130,249,0.2)] 
+           transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white border border-[var(--border-primary)] rounded-2xl p-6 
+           shadow-[0_8px_30px_rgba(0,0,0,0.08)] 
+           hover:shadow-[0_15px_50px_rgba(0,0,0,0.12)] 
+           transition-shadow duration-300;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-[var(--text-primary)] text-center mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-[var(--text-secondary)] text-center text-lg mb-12;
+  }
+}
